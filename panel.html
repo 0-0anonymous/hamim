@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous SMM Panel</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: url('A_2D_digital_graphic_design_image_introduces_the_.png') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    header h1 {
+      color: #00ffcc;
+      font-size: 36px;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    form {
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input[readonly] {
+      background: #333;
+      color: #ccc;
+    }
+    button {
+      background: #00ffcc;
+      color: #000;
+      border: none;
+      padding: 15px;
+      width: 100%;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #888;
+      text-align: center;
+      padding-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Anonymous SMM Panel</h1>
+  </header>  <form id="orderForm">
+    <select id="platform" required>
+      <option value="">Choose Platform</option>
+      <option>Instagram</option>
+      <option>Facebook</option>
+      <option>TikTok</option>
+    </select><select id="service" onchange="calculatePrice()" required>
+  <option value="">Choose Service</option>
+  <option value="Likes">Likes</option>
+  <option value="Followers">Followers</option>
+</select>
+
+<input type="number" id="quantity" placeholder="Quantity (e.g. 1000)" min="10" oninput="calculatePrice()" required />
+
+<input type="text" id="price" placeholder="Total Price (KSh)" readonly />
+
+<input type="text" id="username" placeholder="Your Username or Link" required />
+<input type="text" id="contact" placeholder="Your Contact (e.g. WhatsApp)" required />
+
+<select id="payment" required>
+  <option value="">Choose Payment Method</option>
+  <option>MPESA (+254715711252)</option>
+  <option>PayPal (hamimmalik998@gmail.com)</option>
+</select>
+
+<input type="text" id="transaction" placeholder="Transaction ID / Reference" required />
+
+<button type="button" onclick="sendOrder()">Submit Order via WhatsApp</button>
+
+  </form>  <div class="footer">
+    Need help? Contact us on WhatsApp:<br />
+    <a href="https://wa.me/254105571954" style="color:#00ffcc">+254105571954</a>
+  </div>  <script>
+    function calculatePrice() {
+      const service = document.getElementById("service").value;
+      const quantity = parseInt(document.getElementById("quantity").value);
+      const priceField = document.getElementById("price");
+
+      let price = 0;
+      if (service === "Likes") {
+        price = quantity * 0.03;
+      } else if (service === "Followers") {
+        price = quantity * 0.35;
+      }
+
+      priceField.value = price ? KSh ${price.toFixed(2)} : "";
+    }
+
+    function sendOrder() {
+      const platform = document.getElementById('platform').value;
+      const service = document.getElementById('service').value;
+      const quantity = document.getElementById('quantity').value;
+      const price = document.getElementById('price').value;
+      const username = document.getElementById('username').value;
+      const contact = document.getElementById('contact').value;
+      const payment = document.getElementById('payment').value;
+      const transaction = document.getElementById('transaction').value;
+
+      const message = New Order from Anonymous SMM Panel:%0APlatform: ${platform}%0AService: ${service}%0AQuantity: ${quantity}%0APrice: ${price}%0AUsername/Link: ${username}%0AContact: ${contact}%0APayment Method: ${payment}%0ATransaction ID: ${transaction};
+
+      window.open(https://wa.me/254105571954?text=${message}, '_blank');
+    }
+  </script></body>
+</html>
